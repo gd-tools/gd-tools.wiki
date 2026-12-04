@@ -42,15 +42,18 @@ for the connection details.
 
 ### Homebrew
 
-Install `gdt` from the [gd-tools/gdt Homebrew tap](https://github.com/gd-tools/homebrew-gdt).
+Install `gdt` from the [gd-tools/gdt Homebrew tap](https://github.com/gd-tools/homebrew-gdt)
+on macOS or Linux, on amd64 or arm64. Homebrew checks the release archive's
+SHA-256 digest and installs `gdt` with its embedded agent and completions
+for Bash, Zsh, and Fish.
 
 ```sh
-brew tap gd-tools/gdt
-brew install gdt
+brew install gd-tools/gdt/gdt
 gdt --version
 ```
 
-To update later, run `brew update` followed by `brew upgrade gdt`.
+To update later, run `brew update` followed by `brew upgrade gd-tools/gdt/gdt`.
+To uninstall, run `brew uninstall gd-tools/gdt/gdt`.
 
 ## Corresponding source
 
