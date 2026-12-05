@@ -4,13 +4,12 @@
 
 An organization is the unit of configuration. The workspace holds its desired
 configuration and credentials. From that directory, administrators manage the
-organization's servers, mail domains, mail accounts, application users, groups,
-and application instances.
+organization's servers, mail domains, mail accounts, and application instances.
 
 One server is designated for the organization's mail. Mail accounts belong
-to domains. Application users and groups belong to the organization. An
-application instance stores its own public name and a reference to its
-hosting server. See [Machines vs Services](08-Machines-vs-Services).
+to domains. An application instance stores its own public name and a reference
+to its hosting server. Application accounts and permissions are stored by the
+application instance. See [Machines vs Services](08-Machines-vs-Services).
 
 ## Model, deployment, and actual state
 

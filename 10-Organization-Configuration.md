@@ -33,7 +33,7 @@ setting with `--favicon=` and redeploy the relevant service.
 
 The administrative CLI and diagnostics use English. The apps overview and Mail
 Selfcare choose an end-user language using browser preferences, the organization
-setting, and a German fallback. Password reset email uses the request language.
+setting, and a German fallback. Mail Selfcare password reset email uses the request language.
 Password letters use the organization language. The supported organization
 language choices are `de` and `en`, set with `--language`. Region is a separate
 setting.

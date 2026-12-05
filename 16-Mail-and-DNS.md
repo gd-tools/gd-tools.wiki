@@ -34,8 +34,7 @@ from DNS configuration. Use
 
 Mail accounts belong to a domain. Use `gdt create account <email>` to add one,
 inspect it with `gdt show account <email>`, and apply mail configuration with
-`gdt deploy email`. Application users and groups are separate organization
-resources.
+`gdt deploy email`.
 
 Roundcube provides browser-based mail. Mail Selfcare provides password change
 and recovery, profile settings, forwarding, and allowlists where configured.
