@@ -49,10 +49,18 @@ for Bash, Zsh, and Fish.
 
 ```sh
 brew install gd-tools/gdt/gdt
-gdt --version
 ```
 
-To update later, run `brew update` followed by `brew upgrade gd-tools/gdt/gdt`.
+The fully qualified formula name tells Homebrew to add and trust the tap
+as part of the installation. Verify the installation with `gdt --version`.
+
+To upgrade later, run:
+
+```sh
+brew update
+brew upgrade gdt
+```
+
 To uninstall, run `brew uninstall gd-tools/gdt/gdt`.
 
 ## Corresponding source
