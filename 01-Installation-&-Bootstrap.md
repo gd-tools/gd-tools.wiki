@@ -1,49 +1,86 @@
 # Installation & Bootstrap
 
-Install `gdt` on your administration workstation. It is the only executable
-distributed in each platform archive. When a deployment needs an agent,
-`gdt` installs or updates its embedded `gd-tools` agent over SSH.
+Install `gdt` from the official
+[GitHub releases page](https://github.com/gd-tools/gd-tools/releases).
+Each workstation archive contains one executable, `gdt`, with the production
+`gd-tools` agent embedded. No package manager, separate agent download, or
+agent installation is required on the workstation. During deployment, `gdt`
+installs or updates the embedded agent on the target server over SSH.
 
-## Platforms and verification
+## Install from a GitHub release
 
-| Component | Configured target |
+### Select the workstation archive
+
+| Administration workstation | Release archive |
 | --- | --- |
-| Workstation client | Linux and macOS, each on amd64 and arm64 |
-| Embedded production agent | Linux/amd64, built with CGO disabled |
-| Production baseline | Ubuntu 24.04 LTS on amd64 |
+| Linux amd64 | `gd-tools_<version>_linux_amd64.tar.gz` |
+| Linux arm64 | `gd-tools_<version>_linux_arm64.tar.gz` |
+| macOS amd64 (Intel) | `gd-tools_<version>_darwin_amd64.tar.gz` |
+| macOS arm64 (Apple silicon) | `gd-tools_<version>_darwin_arm64.tar.gz` |
 
-The release configuration builds all four client targets. The project has
-automated tests for CLI behavior, SSH host verification, mTLS, and selected
-deployment paths. The embedded-agent test checks the Linux/amd64 payload and,
-on a matching host, runs its version command. That coverage does not establish
-end-to-end operation on every workstation, Ubuntu installation, or provider.
-Windows workstations are supported through WSL2. Use the Linux archive matching
-the architecture of your WSL2 distribution and run `gdt` inside that distribution.
-The configured release targets remain Linux and macOS. The production baseline
-applies to the server.
+The archive name uses the version without the leading `v` from the release
+tag. If unsure, run `uname -m`. The name `x86_64` corresponds to `amd64`, and
+`aarch64` or `arm64` corresponds to `arm64`. On Windows with WSL2, follow the
+Linux steps inside WSL2 and select the archive for that Linux environment.
 
-## Install or update
+The production server baseline is Ubuntu 24.04 LTS on amd64. All four
+workstation archives carry the same Linux/amd64 production agent.
 
-### Release archives
+### Verify, extract, and install
 
-1. Download the matching platform archive and `checksums.txt` from the same
-   [GitHub release](https://github.com/gd-tools/gd-tools/releases).
-2. Compare the archive's SHA-256 digest with its entry in `checksums.txt` before
-   extracting it. Use `sha256sum` on Linux or `shasum -a 256` on macOS. If you
-   downloaded every listed artifact, you can check the entire manifest with
-   `sha256sum -c checksums.txt` on a system with that utility.
-3. Put the extracted `gdt` on your `PATH` and run `gdt --version` and `gdt --help`.
-   The version output includes the build date.
+1. Download the selected archive and `checksums.txt` from the same
+   [GitHub release](https://github.com/gd-tools/gd-tools/releases). In the
+   download directory, set `archive` to the exact downloaded filename:
 
-For an update, replace the workstation binary with the new release. Your next
-deployment checks the target agent and bootstraps the matching version if
-needed. See [Workstation and Production Agent](05-Communication-between-Development-and-Production)
+   ```sh
+   archive='gd-tools_<version>_<os>_<arch>.tar.gz'
+   ```
+
+2. Print the published checksum entry and calculate the archive's SHA-256
+   digest. Run the checksum command for your workstation:
+
+   ```sh
+   grep -F "$archive" checksums.txt
+   sha256sum "$archive"       # Linux
+   shasum -a 256 "$archive"   # macOS
+   ```
+
+   Continue only if the manifest has an entry for the exact filename and the
+   two SHA-256 digests match.
+
+3. Extract the archive in the download directory and install the top-level
+   `gdt` executable in a directory on your `PATH`. This example uses a
+   user-owned directory:
+
+   ```sh
+   tar -xzf "$archive"
+   mkdir -p "$HOME/.local/bin"
+   install -m 755 gdt "$HOME/.local/bin/gdt"
+   ```
+
+   If `$HOME/.local/bin` is missing from your `PATH`, add it in your shell's
+   startup configuration and open a new terminal. For Bash or Zsh, use
+   `export PATH="$HOME/.local/bin:$PATH"`. For Fish, run
+   `fish_add_path "$HOME/.local/bin"`.
+
+4. Run `gdt --version` and check that it reports the release you installed.
+   See [Shell Completion](11-Shell-Completion) to enable completion for your
+   shell.
+
+### Upgrade a manual installation
+
+Download, verify, and extract the archive from a newer release. Replace the
+existing `gdt` in the same directory and check `gdt --version` again. Use
+`command -v gdt` if you need to locate the executable your shell is using.
+The next deployment updates the agent on the target server if needed. See
+[Workstation and Production Agent](05-Communication-between-Development-and-Production)
 for the connection details.
 
-### Homebrew
+## Optional Homebrew installation
 
-Install `gdt` from the [gd-tools/gdt Homebrew tap](https://github.com/gd-tools/homebrew-gdt)
-on macOS or Linux, on amd64 or arm64. Homebrew checks the release archive's
+If you use Homebrew, install `gdt` from the
+[gd-tools/gdt tap](https://github.com/gd-tools/homebrew-gdt).
+Homebrew checks the release archive's
 SHA-256 digest and installs `gdt` with its embedded agent and completions
 for Bash, Zsh, and Fish.
 
@@ -51,8 +88,7 @@ for Bash, Zsh, and Fish.
 brew install gd-tools/gdt/gdt
 ```
 
-The fully qualified formula name tells Homebrew to add and trust the tap
-as part of the installation. Verify the installation with `gdt --version`.
+Verify the installation with `gdt --version`.
 
 To upgrade later, run:
 

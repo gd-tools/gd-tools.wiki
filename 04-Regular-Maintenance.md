@@ -3,7 +3,7 @@
 ## Updates and diagnosis
 
 Keep the organization workspace and its backup current. For a gd-tools upgrade,
-replace the workstation binary as described in
+follow the instructions for your installation method in
 [Installation & Bootstrap](01-Installation-&-Bootstrap). For operating system
 updates, review the effects of the deployment option `--upgrade`, which
 runs an APT upgrade after updating package lists. Plan that separately from a
