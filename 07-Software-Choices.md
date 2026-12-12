@@ -9,7 +9,7 @@ Docker Compose.
 | Base system | Ubuntu 24.04 LTS, APT, systemd, OpenSSH, and firewall configuration. |
 | Public web traffic | Caddy for reverse proxying, routes, and public TLS. Some application images run Apache internally. |
 | Mail | Postfix and Dovecot for mail, Rspamd for filtering, OpenDKIM and PostSRSd for mail processing, and Roundcube for webmail. |
-| Applications | Nextcloud, ownCloud Infinite Scale, and WordPress. The chosen stack determines its own database and runtime. |
+| Applications | Nextcloud, ownCloud Infinite Scale, Seafile Professional, and WordPress. The chosen stack determines its own database and runtime. |
 | Backups | Borg with an explicit repository, scheduled archives, and retention. See [Regular Maintenance](04-Regular-Maintenance) for its limits. |
 
 Components in the [deployment reference](13-The-deploy-Command) are wired

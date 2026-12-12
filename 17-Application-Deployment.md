@@ -8,6 +8,7 @@ deploying it. Each application instance stores its own accounts and permissions.
 | Application | Create | Apply |
 | --- | --- | --- |
 | Nextcloud | `gdt create nextcloud <host> <domain>` | `gdt deploy nextcloud <fqdn>` |
+| Seafile Professional | `gdt create seafile <host> <domain>` | `gdt deploy seafile <fqdn>` |
 | ownCloud Infinite Scale | `gdt create owncloud <host> <domain>` | `gdt deploy owncloud <fqdn>` |
 | WordPress | `gdt create wordpress <host> <domain>` | `gdt deploy wordpress <fqdn>` |
 | Web redirect | `gdt create redirect <host> <domain>` | `gdt deploy redirect <fqdn>` |
@@ -17,6 +18,21 @@ settings and public DNS before publishing an application or redirect.
 Container deployments pull missing images by default. Use `--pull` on a
 container application deploy command to refresh its configured images, and
 review the app's upgrade procedure first.
+
+## Initial passwords for Nextcloud and Seafile users
+
+Use `gdt create nextcloud:user <fqdn> <login>` or
+`gdt create seafile:user <fqdn> <email>` to configure a user. Omit
+`--password` to generate a three-word passphrase, or supply a non-empty
+value with `--password` to set the initial password explicitly.
+
+Use `gdt update nextcloud:user <fqdn> <login>` or
+`gdt update seafile:user <fqdn> <email>` with `--password` to replace
+the stored initial password. Use `--password=` to generate a new three-word
+passphrase. Omitting the flag keeps the stored value.
+
+Deployment uses this password only when creating a missing account.
+Change the password of an existing account in Nextcloud or Seafile.
 
 ## Nextcloud
 
@@ -41,7 +57,7 @@ to inspect and administer the live instance.
 
 | Resource | Arguments after `<fqdn>` | Update |
 | --- | --- | --- |
-| `nextcloud:user` | `<login>` | `--display-name`, `--email`, or `--new-initial-password` |
+| `nextcloud:user` | `<login>` | `--display-name`, `--email`, or `--password` |
 | `nextcloud:group` | `<group>` | `--add-user <login>` or `--remove-user <login>` |
 | `nextcloud:app` | `<app-id>` | Append the replacement app ID |
 | `nextcloud:folder` | `<folder>` | Append the replacement folder name |
@@ -90,6 +106,19 @@ docker compose run --rm --entrypoint ocis ocis idm resetpassword
 docker compose up -d ocis
 ```
 
+## Seafile Professional
+
+Deployment starts the Compose stack and checks that the local login page
+and an active administrator are ready. After publishing the Caddy route,
+it checks HTTPS and adds missing configured users, groups, memberships,
+libraries, and shares.
+
+Use `gdt show seafile <fqdn> --visible` in a private terminal to retrieve the
+initial administrator password and the administrator's email address.
+Seafile uses the email address to sign in. Deployment with configured
+resources requires the administrator's current password. Manage live
+accounts and permissions in Seafile.
+
 ## WordPress
 
 The deployment checks the database and local HTTP response before activating
@@ -118,6 +147,7 @@ deployment and record the results for that environment.
 | --- | --- |
 | Nextcloud | Check root and prefix deployments as applicable. Test the landing page, sign-in, assets, and URLs without `index.php`. Under a prefix, check the trailing-slash redirect and CalDAV and CardDAV discovery. Read and write a representative WebDAV file. Exercise user and group CRUD and check that native account changes survive deployment. |
 | ownCloud | Sign in, upload and retrieve a file, and verify that the same data and the changed administrator password remain available after redeployment. |
+| Seafile Professional | Sign in over HTTPS, upload and retrieve a file, and check that configured users and group shares are added. Redeploy and verify that existing files and share permissions are preserved. |
 | WordPress | Check the first-time installer or existing sign-in, dashboard, assets, permalinks, media, and REST API. Verify unchanged redeployment preserves the site and credentials. Check the native database upgrade prompt when changing images with existing data. |
 | All container apps | Verify readiness and persistence after reboot. On a test server, repeat a deployment after an interrupted attempt and verify the resulting route and data. |
 

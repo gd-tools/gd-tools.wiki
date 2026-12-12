@@ -23,7 +23,7 @@ introduces the project and its scope.
 | [13 Deployment Commands](13-The-deploy-Command) | Target selection, deployment options, and Caddy activation. |
 | [15 Certificate Operations](15-Certificate-Operations) | Where to investigate certificate and mail activation issues. |
 | [16 Mail and DNS](16-Mail-and-DNS) | Provider setup, mail domains, accounts, and service checks. |
-| [17 Application Deployment](17-Application-Deployment) | Nextcloud, ownCloud, WordPress, redirects, and acceptance checks. |
+| [17 Application Deployment](17-Application-Deployment) | Nextcloud, ownCloud, Seafile Professional, WordPress, redirects, and acceptance checks. |
 | [93 Reference Environment](93-Reference-Hetzner) | Hetzner infrastructure assumptions and operator responsibilities. |
 | [94 Best Practices](94-Best-Practices) | Practical habits for protecting and operating an organization. |
 

@@ -10,7 +10,7 @@ for the prerequisites and trust setup.
 | `gdt deploy` | Prepares the current server by checking the agent and bootstrapping it when needed. This preparation also checks reverse DNS and can reconcile the server's forward DNS. |
 | `gdt deploy system` | Applies common infrastructure on the current server, through Borg setup at `gdt deploy 05-backup`. |
 | `gdt deploy email` | Applies the system and mail stack through Roundcube on the current server, which must be the organization's mail server. |
-| `gdt deploy nextcloud <fqdn>`, `gdt deploy owncloud <fqdn>`, `gdt deploy wordpress <fqdn>`, `gdt deploy redirect <fqdn>` | Applies the named instance on its configured server. |
+| `gdt deploy nextcloud <fqdn>`, `gdt deploy owncloud <fqdn>`, `gdt deploy seafile <fqdn>`, `gdt deploy wordpress <fqdn>`, `gdt deploy redirect <fqdn>` | Applies the named instance on its configured server. |
 
 Use `gdt deploy --help` for the numbered component commands. Those commands
 also run their prerequisites. They are useful for diagnosis or deliberately
